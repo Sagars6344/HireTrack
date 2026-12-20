@@ -8,7 +8,11 @@ const app = express();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) { console.error('JWT_SECRET must be set in production'); process.exit(1); }
-app.use(cors({ origin: process.env.CLIENT_URL || true }));
+
+// Allowed frontend origins. Set CLIENT_URL (or CLIENT_ORIGIN) on Render, e.g. https://hire-track-delta.vercel.app
+// Several origins can be given separated by commas. Trailing "/" is removed automatically.
+const origins = (process.env.CLIENT_URL || process.env.CLIENT_ORIGIN || '').split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+app.use(cors({ origin: origins.length ? origins : true }));
 app.use(express.json());
 
 // ---------- helpers ----------
@@ -27,6 +31,7 @@ const auth = (...roles) => wrap(async (q, s, n) => {
 });
 
 app.get('/', (q, s) => s.json({ app: 'HireTrack API', ok: true }));
+app.get('/api/health', (q, s) => s.json({ status: 'ok' }));
 
 // ---------- auth & profile ----------
 app.post('/api/auth/register', wrap(async (q, s) => {
