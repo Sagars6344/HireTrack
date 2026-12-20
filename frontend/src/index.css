@@ -126,3 +126,17 @@ nav button{white-space:nowrap}
   .sec{margin-top:56px}.sec h2{font-size:1.5rem}
   .auth{margin:9vh 14px 0;padding:24px}
 }
+
+/* ===== v6: mobile hamburger menu ===== */
+.links{display:contents}
+.m-only,.burger{display:none}
+@media(max-width:760px){
+  nav{overflow:visible}
+  .d-only{display:none !important}
+  .burger{display:inline-block;font-size:1.25rem;padding:6px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer}
+  .links{display:none}
+  .links.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:12px;right:12px;margin-top:6px;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:pop .2s both;z-index:30}
+  .links button{width:100%;text-align:left;padding:12px 14px;border-radius:12px}
+  .links .m-only{display:flex;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid var(--bd)}
+  .links .m-only button{width:auto;flex:1;text-align:center;background:var(--card)}
+}

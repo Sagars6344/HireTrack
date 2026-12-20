@@ -20,6 +20,8 @@ export default function App() {
   const [msg, setMsg] = useState('');
   const [view, setView] = useState('landing'); // landing | login | register
   const [chatTo, setChatTo] = useState(null);
+  const [menu, setMenu] = useState(false); // mobile hamburger menu
+  useEffect(() => { setMenu(false); }, [page, user]);
   const [theme, setTheme] = useState(localStorage.getItem('ht_theme') || 'dark');
   const toast = (m) => { setMsg(m); setTimeout(() => setMsg(''), 3000); };
 
@@ -42,11 +44,16 @@ export default function App() {
         : !user ? (view === 'landing' ? <Landing setView={setView} themeBtn={themeBtn} /> : <Auth key={view} reg={view === 'register'} setView={setView} onAuth={login} toast={toast} themeBtn={themeBtn} />)
         : (
           <>
-            <nav>
-              <span className="logo">⚡ HireTrack</span>
-              {NAV[user.role].map(([k, l]) => (k === 'chat' ? <MsgBtn key={k} label={l} active={page === k} onClick={() => setPage(k)} /> : <button key={k} className={page === k ? 'on' : ''} onClick={() => setPage(k)}>{l}</button>))}
-              <Bell setPage={setPage} toast={toast} />{themeBtn}<button onClick={logout}>Logout</button>
-            </nav>
+              <nav>
+                <span className="logo">⚡ HireTrack</span>
+                <div className={'links' + (menu ? ' open' : '')}>
+                  {NAV[user.role].map(([k, l]) => (k === 'chat' ? <MsgBtn key={k} label={l} active={page === k} onClick={() => setPage(k)} /> : <button key={k} className={page === k ? 'on' : ''} onClick={() => setPage(k)}>{l}</button>))}
+                  <div className="m-only">{themeBtn}<button onClick={logout}>Logout</button></div>
+                </div>
+                <Bell setPage={setPage} toast={toast} />
+                <span className="d-only">{themeBtn}</span><button className="d-only" onClick={logout}>Logout</button>
+                <button className="burger" onClick={() => setMenu(!menu)} aria-label="Menu">{menu ? '✕' : '☰'}</button>
+              </nav>
             <main key={page}><Page user={user} setUser={setUser} toast={toast} setPage={setPage} chatTo={chatTo} openChat={openChat} /></main>
             <Footer />
           </>
